@@ -1,7 +1,7 @@
 Testing Notes
 =============
 
-Below is with vanilla Drupal composer project. The current BHCC D8 does not include the dev only dependencies such as PHPUnit, and will require some extra prep to prepare the repo to have these and not deploy them onto the production environment. Investigate Aqcuia Pipelines as these might be better suited to creating a build rather than committing the entire vendor directory. Note vanilla Aqcuia cloud does not include Composer or Drush.
+Below is with vanilla Drupal composer project.
 
 Testing Process
 ===============
@@ -9,8 +9,8 @@ Testing Process
 Follow the tutorial example on https://www.oliverdavies.uk/articles/writing-drupal-module-test-driven-development-tdd/, this is from the talk https://www.oliverdavies.uk/talks/tdd-test-driven-drupal/
 
 - Use the PHPunit.xml from here : https://gist.github.com/opdavies/dc5f0cea46ccd349b34a9f3a463c14bb
-- Create simplest output directory and make sure web server can have write access eg. /Users/Andy/tmp/simpletest/browser_output
-- PHPunit / guzzle struggles with magic directory / custom domains set up on Macs. Have to set up a a custom vhost and hosts file entry eg. d8testing.test which allows the test examples to work.
+- Create simplest output directory and make sure web server can have write access.
+- PHPunit / guzzle struggles with magic directory / wildcard domains set up on Macs. Have to set up a a custom vhost and hosts file entry eg. d8testing.test which allows the test examples to work.
 - Create the module using the example code under docroot/modules/custom/tdd_bhcc (where I renamed tdd_dublin to tdd_bhcc, or to whichever name you prefer).
 - Change use Drupal\Tests\BrowserTestBase\BrowserTestBase; to use Drupal\Tests\BrowserTestBase; as this is different in later versions of Drupal after this was released
 - To run PHPUnit tests, cd into docroot, then run ../vendor/bin/phpunit -c core modules/custom/tdd_bhcc/tests
